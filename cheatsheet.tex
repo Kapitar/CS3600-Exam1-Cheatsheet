@@ -1,0 +1,277 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% writeLaTeX Example: A quick guide to LaTeX
+%
+% Source: Dave Richeson (divisbyzero.com), Dickinson College
+% 
+% A one-size-fits-all LaTeX cheat sheet. Kept to two pages, so it 
+% can be printed (double-sided) on one piece of paper
+% 
+% Feel free to distribute this example, but please keep the referral
+% to divisbyzero.com
+% 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% How to use writeLaTeX: 
+%
+% You edit the source code here on the left, and the preview on the
+% right shows you the result within a few seconds.
+%
+% Bookmark this page and share the URL with your co-authors. They can
+% edit at the same time!
+%
+% You can upload figures, bibliographies, custom classes and
+% styles using the files menu.
+%
+% If you're new to LaTeX, the wikibook is a great place to start:
+% http://en.wikibooks.org/wiki/LaTeX
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt,landscape]{article}
+\usepackage{amssymb,amsmath,amsthm,amsfonts}
+\usepackage{multicol,multirow}
+\usepackage{calc}
+\usepackage{ifthen}
+\usepackage[landscape]{geometry}
+\usepackage[colorlinks=true,citecolor=blue,linkcolor=blue]{hyperref}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+
+
+\ifthenelse{\lengthtest { \paperwidth = 11in}}
+    { \geometry{top=.2in,left=.2in,right=.2in,bottom=.2in} }
+	{\ifthenelse{ \lengthtest{ \paperwidth = 297mm}}
+		{\geometry{top=1cm,left=1cm,right=1cm,bottom=1cm} }
+		{\geometry{top=1cm,left=1cm,right=1cm,bottom=1cm} }
+	}
+\pagestyle{empty}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%x
+                                {\normalfont\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0mm}%
+                                {-1explus -.5ex minus -.2ex}%
+                                {0.5ex plus .2ex}%
+                                {\normalfont\normalsize\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0mm}%
+                                {-1ex plus -.5ex minus -.2ex}%
+                                {1ex plus .2ex}%
+                                {\normalfont\small\bfseries}}
+\makeatother
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt plus 0.5ex}
+% -----------------------------------------------------------------------
+
+\title{Quick Guide to LaTeX}
+
+\begin{document}
+
+\raggedright
+\footnotesize
+
+\begin{center}
+     \Large{\textbf{CS 3600 Exam 1 Cheatsheet}} \\
+\end{center}
+\begin{multicols}{3}
+\setlength{\premulticols}{1pt}
+\setlength{\postmulticols}{1pt}
+\setlength{\multicolsep}{1pt}
+\setlength{\columnsep}{2pt}
+
+\section{Definitions}
+\textbf{Computing Science} -- the study of what is computable or not and how to compute it
+
+\textbf{Artificial Intelligence} -- the study of how to replicate intelligence with computing
+
+\textbf{An entity is intelligent} if it performs behavior that a person might reasonably believe requires intelligence of a person to perform that behavior
+
+\textbf{The Imitation Game} -- A man and a woman go into separate rooms and guests try to tell them apart by writing a series of questions and reading the typewritten answers sent back. In this game, both the man and the woman aim to convince the guests that they are the other.
+
+An \underline{agent} \textbf{perceives} the environment through \underline{sensors} (percepts) and \textbf{acts} on the environment through \underline{actions} (actuators)
+
+\textbf{Agent Function:} a mathematical description of agent's behavior that maps sensory percepts to effector actions. 
+\[F: P \rightarrow A\]
+
+\textbf{Agent Program:} a concrete implementation of an agent function
+
+\textbf{Environments:}
+\begin{enumerate}
+    \item \textbf{Fully Observable vs Partially Observable:} can sense everything vs some info
+    \item \textbf{Deterministic vs Stochastic:} world changes as desired vs randomness (Partially Observable world IS stochastic)
+    \item \textbf{Static vs Dynamic:} world doesn't change vs changes fast
+    \item \textbf{Discrete vs Continuous:} finite vs infinite chunks
+    \item \textbf{Sequential vs Episodic:} history doesn't matter vs hitory matters
+    \item \textbf{Single vs Multi:} one vs multiple agents
+\end{enumerate}
+
+\section{Uninformed Search}
+\textbf{Search} is single agent, in a fully observable, deterministic, discrete, static, sequential world
+
+\begin{verbatim}
+generic_search(init_state, goal, actions):
+    closed = []
+    open = [init_state]
+    current = init_state
+    while not is_goal(current) and open is not empty:
+        add current to closed
+        successors = get_successors(current, actions) 
+        that are not in closed
+        insert successors into open
+        current = open.pop()
+    if is_goal(current):
+        plan = reconstruct path
+        return plan
+    return FAIL
+\end{verbatim}
+
+\textbf{DFS:} expand the \underline{deepest unexpanded node} using \underline{stack} (FIFO)
+
+\textbf{BFS:} expand the \underline{shallowest unexpanded node} using \underline{queue} (LIFO)
+
+\textbf{Uniform Cost Search:} expand the \underline{cheapest unexpanded node} using \underline{priority queue}
+
+\vspace{4pt}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\rowcolor{black}\textcolor{white}{\textbf{}} & \textcolor{white}{\textbf{BFS}} & \textcolor{white}{\textbf{DFS}} & \textcolor{white}{\textbf{UCS}} \\
+\hline
+Complete        & Yes & No  & Yes \\
+\hline
+Optimal         & Yes & No  & Yes \\
+\hline
+Time Complexity & $O(b^d)$ & $O(b^m)$ & $O(b^{C^*/e})$ \\
+\hline
+Space Complexity & $O(b^d)$ & $O(bm)$ & $O(b^{C^*/e})$ \\
+\hline
+\end{tabular}
+
+\vspace{2pt}
+{\small $b$ = branching factor \quad $d$ = solution depth \quad $m$ = max depth \quad $C^*$ = optimal cost \quad $e$ = action cost}
+
+\subsection{Informed Search}
+$h(n)$ = the estimated cost of the cheapest path from the state at node $n$ to a goal state
+
+\textbf{Best First Search:} Expand the node with the lowest estimated cost to the goal
+
+\textbf{A*:} Expand the node with the lowest estimated total path length to the goal
+
+\begin{tabular}{|l|c|c|}
+\hline
+\rowcolor{black} & \textcolor{white}{\textbf{Greedy}} & \textcolor{white}{\textbf{A*}} \\
+\hline
+Complete & No (only finite) & Yes \\
+\hline
+Optimal & No & Yes \\
+\hline
+Time Complexity & $O(b^d)$ & $O(b^m)$ \\
+\hline
+Space Complexity & $O(b^d)$ & $O(b^m)$ \\
+\hline
+\end{tabular}
+
+\vspace{2pt}
+{\small $b$ = branching factor \quad $d$ = solution depth \quad $m$ = max depth \quad $C^*$ = optimal cost \quad $e$ = action cost}
+
+\textbf{Heuristics:}
+\begin{enumerate}
+    \item \textbf{Admissibility:} never over-estimates the true cost
+    $$h(n) \leq c(n)$$
+    \item \textbf{Consistency:} monotonic, obeys the triangle inequality
+    $$h(A) - h(B) \leq c(A, B)$$
+\end{enumerate}
+
+\subsection{Minimax, $\alpha\beta$ Pruning}
+Minimax takes $O(b^m)$ time and $O(bm)$ memory, where $b$ is the number of branches and $m$ is the depth of the tree.
+
+$\alpha$ is the value of the best choice for MAX
+
+$\beta$ is the value of the best choice for MIN
+
+We push the values of $\alpha$ and $\beta$ down and only return the value up. If $\alpha \geq \beta$, we can prune.
+
+\subsection{Markov Decision Processes} 
+\textbf{Expected utility:}
+\[EU(a) = \sum_{i = 1}^{N} P(result_i(a)) \times U(result_i(a))\]
+
+\textbf{Optimal policy:}
+\[\pi^*(s) = \arg\max_{a \in A} \left(\sum_{s' \in S} T(s, a, s') \times U(s')\right)\]
+
+\textbf{Bellman Equation}
+\[U(s) = R(s) + \gamma \max_{a \in A} \left[\sum_{s' \in S}  T(s, a, s') \times U(s')\right]\]
+where $\gamma$ is the discount rate, $T$ is the transition function and $R$ is the rewards function
+
+
+\begin{enumerate}
+    \item \textbf{Value Iteration:} Start with zero utliity, use Bellman Equation to update the values, repeat until converge
+    \item \textbf{Policy Extraction:} Start with random policy, evaluate the value, update the policy till converge 
+\end{enumerate}
+
+\section{RL/Q-learning}
+Use RL when transition probabilities are unknown
+
+$\textbf{Q-value}$ the expected utility of executing an action in a particular state
+\[Q(s_t, a_t) = Q(s_t, a_t) + \alpha \left[r_{t+1} + \gamma \max_{a' \in A}\left(Q(s_{t+1}, a')\right) - Q(s_t, a_t)\right]\]
+It can be rewritten as $(1-\alpha) \cdot Q(s_t, a_t) + \alpha \cdot Q(s_{t+1}, a')$, where $\alpha$ is a learning rate
+\begin{verbatim}
+for each episode -> N:
+    reset agent to init state s_t=s_0
+    while s_t is not terminal and t < threshold:
+        pick action a_t to execute
+        arrive in s_t+1 with r_t+1
+        Q-table update
+        t=t+1, s_t = s_t+1
+\end{verbatim}
+
+\textbf{$\epsilon$-greedy:} sometimes on-policy, sometimes random. $\epsilon$ is the probability of choosing random policy. 
+
+$\textbf{Epsilon Decay}$ = explore more early, and exploit later
+
+$\textbf{Low learning rate}$ = slow updates, prioritize old information
+
+$\textbf{High gamma ($\gamma$)}$ = focus on future rewards
+
+\subsection{Probabilities}
+Example of \textbf{marginal table:}
+
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Covid Vaccination} & \textbf{P(C\_vax)} \\
+\hline
+Vaccinated & 59.5\% \\
+\hline
+Un-vaccinated & 40.5\% \\
+\hline
+\end{tabular}
+
+Example of \textbf{joint table:}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Covid Vax} & \textbf{Covid} & \textbf{Flu} & \textbf{Allergies} & \textbf{None} \\
+\hline
+Vaccinated & 5\% & 11.5\% & 28\% & 15\% \\
+\hline
+Un-Vaccinated & 10\% & 9.5\% & 16.5\% & 4.5\% \\
+\hline
+\end{tabular}
+
+\vspace{3pt}
+
+\textbf{Bayes Rule}
+\[P(A\vert B) = \frac{P(A\cap B)}{P(B)}\]
+
+\textbf{Bayes Net}
+
+Bayes nets model dependecies between variables and encode conditional probability tables (CPDs)
+
+\textbf{Inference}
+
+\begin{enumerate}
+    \item Compute probabilities from Bayes Nets
+    \item Apply marginalization and conditioning
+    \item Reason with partial observations
+\end{enumerate}
+
+\end{multicols}
+
+\end{document}
